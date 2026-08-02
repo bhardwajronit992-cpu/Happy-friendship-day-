@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎁 Happy Friendship Day</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#6a11cb,#2575fc);
+overflow:hidden;
+}
+
+.card{
+width:360px;
+padding:30px;
+border-radius:25px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(15px);
+box-shadow:0 20px 40px rgba(0,0,0,.35);
+text-align:center;
+color:white;
+}
+
+.gift{
+font-size:90px;
+animation:bounce 1s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+}
+
+h1{
+margin:15px 0;
+}
+
+p{
+opacity:.9;
+margin-bottom:20px;
+}
+
+button{
+padding:15px 35px;
+font-size:18px;
+font-weight:bold;
+border:none;
+border-radius:40px;
+background:white;
+color:#2575fc;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.progress{
+margin-top:25px;
+height:10px;
+background:#ffffff40;
+border-radius:20px;
+overflow:hidden;
+display:none;
+}
+
+.bar{
+height:100%;
+width:0%;
+background:white;
+}
+
+.result{
+display:none;
+margin-top:25px;
+font-size:28px;
+font-weight:bold;
+animation:pop .5s;
+}
+
+@keyframes pop{
+from{
+transform:scale(.5);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="gift">🎁</div>
+
+<h1>Happy Friendship Day ❤️</h1>
+
+<p>Your surprise gift is ready!</p>
+
+<button id="openBtn">OPEN GIFT</button>
+
+<div class="progress">
+<div class="bar"></div>
+</div>
+
+<div class="result">
+😂 YOU GOT PRANKED 😂
+</div>
+
+</div>
+
+<script>
+
+const sounds=[
+new Audio("meme1.mp3"),
+new Audio("meme2.mp3"),
+new Audio("meme3.mp3"),
+new Audio("meme4.mp3")
+];
+
+sounds.forEach(sound=>{
+sound.loop=true;
+});
+
+function playAll(){
+sounds.forEach(sound=>{
+sound.currentTime=0;
+sound.play().catch(err=>console.log(err));
+});
+}
+
+document.getElementById("openBtn").onclick=function(){
+
+this.style.display="none";
+
+document.querySelector(".progress").style.display="block";
+
+let width=0;
+
+let timer=setInterval(function(){
+
+width++;
+
+document.querySelector(".bar").style.width=width+"%";
+
+if(width>=100){
+
+clearInterval(timer);
+
+document.querySelector(".progress").style.display="none";
+
+document.querySelector(".result").style.display="block";
+
+playAll();
+
+}
+
+},40);
+
+};
+
+</script>
+
+</body>
+</html>
+
